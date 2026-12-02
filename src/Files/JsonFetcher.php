@@ -11,13 +11,15 @@ class JsonFetcher extends FileFetcher
      * Fetch File Contents
      * @return array
      */
-    public function fetch(string $filepath): mixed
+    public function fetch(string $filepath, bool $convertToUtf8 = true): mixed
     {
         if ($this->exists($filepath) === false) {
             $this->errorMsg = 'File not found: ' . $filepath;
             return [];
         }
-        $this->convertToUtf8($filepath) ;
+        if ($convertToUtf8) {
+            $this->convertToUtf8($filepath);
+        }
         $json = json_decode(file_get_contents($filepath), true);
 
         if (empty($json)) {
