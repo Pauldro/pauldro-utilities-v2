@@ -30,11 +30,18 @@ class JsonData extends Data {
         }
     }
 
-
+/* =============================================================
+    Getters
+============================================================= */
+    public function getJsonArray(): array
+    {
+        return $this->getArray();
+    }
+    
 /* =============================================================
     Setters
 ============================================================= */
-    public function setJson(array $json): void
+    public function setJsonArray(array $json): void
     {
         $this->setParsedJson($this->json);
 
